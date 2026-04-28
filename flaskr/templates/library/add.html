@@ -1,0 +1,20 @@
+<head>
+    <title>Buch hinzufügen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<div class="container">
+    <h1>Neues Buch registrieren</h1>
+    
+    <form method="post">
+        <label for="title">Titel des Buches</label>
+        <input type="text" name="title" id="title" placeholder="z.B. Harry Potter" required>
+        
+        <label for="author">Autor</label>
+        <input type="text" name="author" id="author" placeholder="z.B. Thomas Bernhard" required>
+        
+        <div style="margin-top: 20px;">
+            <input type="submit" value="Speichern" class="btn">
+            <a href="{{ url_for('library.index') }}" style="margin-left: 10px; color: #7f8c8d;">Abbrechen</a>
+        </div>
+    </form>
+</div>

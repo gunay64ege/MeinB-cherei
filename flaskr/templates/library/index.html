@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Meine Bücherei</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Bücherliste</h1>
+        <a href="{{ url_for('library.add_book') }}" class="btn">Neues Buch hinzufügen</a>
+
+        <ul>
+            {% for book in books %}
+            <li>
+                <div>
+                    <strong>{{ book['title'] }}</strong> <br>
+                    <small>von {{ book['author'] }}</small>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+
+<body>
+    <h1>Bücherliste</h1>
+    <a href="{{ url_for('library.add_book') }}">Neues Buch hinzufügen</a>
+    <hr>
+
+    <ul>
+        {% for book in books %}
+        <li>
+            <div>
+                <strong>{{ book['title'] }}</strong> <br>
+                <small>von {{ book['author'] }}</small>
+            </div>
+
+            <form action="{{ url_for('library.delete', id=book['id']) }}" method="post">
+                <button type="submit" class="btn-delete"
+                    onclick="return confirm('Möchtest du dieses Buch wirklich löschen?');">
+                    Löschen
+                </button>
+            </form>
+        </li>
+        {% else %}
+        <li>Noch keine Bücher in der Datenbank.</li>
+        {% endfor %}
+
+    </ul>
+</body>
+
+</html>
